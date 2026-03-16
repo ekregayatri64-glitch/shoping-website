@@ -1,0 +1,238 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Online Shop</title>
+
+<style>
+    p{
+color:#b12704;
+font-weight:bold;
+}
+body{
+font-family:Arial;
+margin:0;
+background:#e3e6e6;
+text-align:center;
+}
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+text-align:center;
+}
+
+.navbar{
+background:#131921;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.search{
+padding:6px;
+width:200px;
+}
+
+.products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+width:200px;
+padding:10px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+border-radius:10px;
+}
+
+#detail img{
+width:300px;
+border-radius:10px;
+}
+
+button{
+padding:8px 15px;
+border:none;
+background:orange;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin-top:5px;
+}
+
+.rating{
+color:orange;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">MyShop</div>
+
+<div>
+<input type="text" id="searchBox" class="search" placeholder="Search product">
+<button onclick="searchProduct()">Search</button>
+<button onclick="goHome()">Home</button>
+</div>
+
+</div>
+
+<h2>Products</h2>
+
+<div class="products" id="home">
+
+<div class="card" onclick="showProduct('bags',0)">
+<img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62">
+<h3>Bag</h3>
+<p>₹999</p>
+<div class="rating">★★★★☆</div>
+</div>
+
+<div class="card" onclick="showProduct('dress',0)">
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d">
+<h3>Dress</h3>
+<p>₹1999</p>
+<div class="rating">★★★★★</div>
+</div>
+
+<div class="card" onclick="showProduct('shoes',0)">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<h3>Shoes</h3>
+<p>₹1499</p>
+<div class="rating">★★★★☆</div>
+</div>
+
+<div class="card" onclick="showProduct('watch',0)">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+<h3>Watch</h3>
+<p>₹1299</p>
+<div class="rating">★★★★☆</div>
+</div>
+
+</div>
+
+<div id="detail"></div>
+
+<script>
+
+const products={
+
+bags:[
+{img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62",name:"Hand Bag",price:"₹999"},
+{img:"https://images.unsplash.com/photo-1591561954557-26941169b49e",name:"Leather Bag",price:"₹1299"},
+{img:"https://images.unsplash.com/photo-1581605405669-fcdf81165afa",name:"Travel Bag",price:"₹1599"},
+{img:"https://images.unsplash.com/photo-1594223274512-ad4803739b7c",name:"Mini Bag",price:"₹799"}
+],
+
+dress:[
+{img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d",name:"Red Dress",price:"₹1999"},
+{img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446",name:"Party Dress",price:"₹2499"},
+{img:"https://images.unsplash.com/photo-1581044777550-4cfa60707c03",name:"Casual Dress",price:"₹1599"},
+{img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8",name:"Fashion Dress",price:"₹2299"}
+],
+
+shoes:[
+{img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff",name:"Running Shoes",price:"₹1499"},
+{img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519",name:"White Shoes",price:"₹1699"},
+{img:"https://images.unsplash.com/photo-1519741497674-611481863552",name:"Sport Shoes",price:"₹1799"},
+{img:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2",name:"Sneakers",price:"₹1999"}
+],
+
+watch:[
+{img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30",name:"Smart Watch",price:"₹1299"},
+{img:"https://images.unsplash.com/photo-1509048191080-d2984bad6ae5",name:"Luxury Watch",price:"₹1999"},
+{img:"https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b",name:"Digital Watch",price:"₹1499"},
+{img:"https://images.unsplash.com/photo-1547996160-81dfa63595aa",name:"Classic Watch",price:"₹1799"}
+]
+
+}
+
+function showProduct(type,index){
+
+let p=products[type][index]
+
+let html=`
+<h2>${p.name}</h2>
+<img src="${p.img}">
+<p>${p.price}</p>
+<button>Add to Cart</button>
+
+<h3>Similar Products</h3>
+<div class="products">
+`
+
+products[type].forEach((item,i)=>{
+if(i!=index){
+html+=`
+<div class="card" onclick="showProduct('${type}',${i})">
+<img src="${item.img}">
+<h4>${item.name}</h4>
+<p>${item.price}</p>
+</div>
+`
+}
+})
+
+html+="</div>"
+
+document.getElementById("detail").innerHTML=html
+
+window.scrollTo(0,500)
+
+}
+
+function searchProduct(){
+
+let value=document.getElementById("searchBox").value.toLowerCase()
+
+if(value.includes("bag")) showProduct("bags",0)
+else if(value.includes("dress")) showProduct("dress",0)
+else if(value.includes("shoe")) showProduct("shoes",0)
+else if(value.includes("watch")) showProduct("watch",0)
+else alert("Product not found")
+
+}
+
+function goHome(){
+
+document.getElementById("detail").innerHTML=""
+window.scrollTo(0,0)
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
